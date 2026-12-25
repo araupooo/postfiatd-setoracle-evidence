@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "three soeREQUIRED fields present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_missing_required_rejected",
+      "detail": "a required field absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "gate_price_oracle_off_tem_disabled",
+      "detail": "featurePriceOracle off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_invalid_flag",
+      "detail": "gate off plus invalid flag -> temDISABLED, flag not reached",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass_base_mask",
+      "detail": "flags=0 passes the base tfUniversalMask check",
+      "pass": true
+    },
+    {
+      "case": "flags_canonical_sig_pass",
+      "detail": "tfFullyCanonicalSig alone passes the base mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "flags=0x00000001 and 0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_empty_series_tem_array_empty",
+      "detail": "empty sfPriceDataSeries -> temARRAY_EMPTY",
+      "pass": true
+    },
+    {
+      "case": "preflight_eleven_series_tem_array_too_large",
+      "detail": "11 entries (> maxOracleDataSeries 10) -> temARRAY_TOO_LARGE",
+      "pass": true
+    },
+    {
+      "case": "preflight_ten_series_passes",
+      "detail": "10 entries passes the size checks",
+      "pass": true
+    },
+    {
+      "case": "preflight_provider_empty_tem_malformed",
+      "detail": "sfProvider present with length 0 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_provider_256_passes",
+      "detail": "sfProvider length 256 (= maxOracleProvider) passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_provider_257_tem_malformed",
+      "detail": "sfProvider length 257 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_uri_257_tem_malformed",
+      "detail": "sfURI length 257 (> maxOracleURI 256) -> temMALFORMED; length 0 also malformed",
+      "pass": true
+    },
+    {
+      "case": "preflight_asset_class_17_tem_malformed",
+      "detail": "sfAssetClass length 17 (> maxOracleSymbolClass 16) -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_asset_class_16_and_absent_optional_pass",
+      "detail": "sfAssetClass length 16 passes; absent provider/URI/asset class lengths pass preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_empty_series_precedes_bad_provider",
+      "detail": "empty series wins over an invalid provider length",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_account_ter_no_account",
+      "detail": "setter account entry absent -> terNO_ACCOUNT",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_account_precedes_bad_time",
+      "detail": "missing account wins over an invalid update time",
+      "pass": true
+    },
+    {
+      "case": "preclaim_last_update_below_epoch_offset_invalid",
+      "detail": "sfLastUpdateTime < epoch_offset -> tecINVALID_UPDATE_TIME",
+      "pass": true
+    },
+    {
+      "case": "preclaim_time_at_lower_window_edge_passes",
+      "detail": "converted time exactly close-300 passes the window",
+      "pass": true
+    },
+    {
+      "case": "preclaim_time_below_lower_edge_invalid",
+      "detail": "converted time close-301 -> tecINVALID_UPDATE_TIME",
+      "pass": true
+    },
+    {
+      "case": "preclaim_time_at_upper_window_edge_passes",
+      "detail": "converted time exactly close+300 passes the window",
+      "pass": true
+    },
+    {
+      "case": "preclaim_time_above_upper_edge_invalid",
+      "detail": "converted time close+301 -> tecINVALID_UPDATE_TIME",
+      "pass": true
+    },
+    {
+      "case": "preclaim_close_time_below_delta_tec_internal",
+      "detail": "closeTime < 300 -> tecINTERNAL before the window compare",
+      "pass": true
+    },
+    {
+      "case": "preclaim_base_equals_quote_tem_malformed",
+      "detail": "sfBaseAsset == sfQuoteAsset -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_duplicate_pair_tem_malformed",
+      "detail": "same pair twice with prices -> temMALFORMED; reversed pair is a different key",
+      "pass": true
+    },
+    {
+      "case": "preclaim_duplicate_across_add_delete_tem_malformed",
+      "detail": "pair in both add and delete sets -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_scale_21_tem_malformed",
+      "detail": "sfScale 21 (> maxPriceScale 20) -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_scale_20_and_absent_pass",
+      "detail": "sfScale 20 passes; absent sfScale does not exceed the max",
+      "pass": true
+    },
+    {
+      "case": "preclaim_delete_entry_on_create_tem_malformed",
+      "detail": "entry without sfAssetPrice and no stored oracle -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_create_missing_provider_tem_malformed",
+      "detail": "create without sfProvider -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_create_missing_asset_class_tem_malformed",
+      "detail": "create without sfAssetClass -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_create_five_pairs_reserve_one",
+      "detail": "create with 5 pairs: adjustReserve 1 (band boundary)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_create_six_pairs_reserve_two",
+      "detail": "create with 6 pairs: adjustReserve 2",
+      "pass": true
+    },
+    {
+      "case": "preclaim_insufficient_reserve",
+      "detail": "balance below accountReserve(ownerCount+adjust) -> tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "case": "preclaim_balance_equal_reserve_passes",
+      "detail": "balance exactly equal to the reserve passes (strict <)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_equal_or_older_time_invalid",
+      "detail": "update sfLastUpdateTime equal to or below stored -> tecINVALID_UPDATE_TIME; strictly newer passes",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_provider_inconsistent_tem_malformed",
+      "detail": "update sfProvider differing from stored -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_asset_class_inconsistent_tem_malformed",
+      "detail": "update sfAssetClass differing from stored -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_absent_fields_consistent_pass",
+      "detail": "update with provider/asset class absent is consistent; matching values also pass",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_delete_unknown_pair_not_found",
+      "detail": "deleting a pair not stored -> tecTOKEN_PAIR_NOT_FOUND",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_delete_all_tec_array_empty",
+      "detail": "deleting every stored pair -> merged set empty -> tecARRAY_EMPTY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_merged_over_ten_tec_array_too_large",
+      "detail": "10 stored retained plus 1 new pair -> merged 11 -> tecARRAY_TOO_LARGE",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_shrink_adjust_wraps_uint32",
+      "detail": "shrink 6->5 pairs: adjustReserve is uint32 2^32-1, and ownerCount 7 + that wraps to 6 for the reserve compare",
+      "pass": true
+    },
+    {
+      "case": "preclaim_update_grow_and_same_band_adjust",
+      "detail": "grow 5->6 pairs: adjust +1; same band 3->3: adjust 0",
+      "pass": true
+    },
+    {
+      "case": "apply_create_success_effects",
+      "detail": "create: owner/provider/series/asset class/time set, dir insert, owner count +1, insert, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_create_dir_full_tec_dir_full",
+      "detail": "dirInsert failure -> tecDIR_FULL, no insert",
+      "pass": true
+    },
+    {
+      "case": "apply_create_adjust_fail_tef_internal",
+      "detail": "owner-count adjust failure on create -> tefINTERNAL after dir insert, no insert",
+      "pass": true
+    },
+    {
+      "case": "apply_create_six_pairs_owner_count_plus_two",
+      "detail": "create with 6 pairs: owner count +2; 5 pairs: +1",
+      "pass": true
+    },
+    {
+      "case": "apply_create_sorted_when_fix_price_oracle_order",
+      "detail": "fixPriceOracleOrder on: created series sorted by pair",
+      "pass": true
+    },
+    {
+      "case": "apply_create_tx_order_without_fix",
+      "detail": "fixPriceOracleOrder off: tx series copied in tx order",
+      "pass": true
+    },
+    {
+      "case": "apply_create_doc_id_only_with_fix_include_keylet",
+      "detail": "sfOracleDocumentID set on create only when fixIncludeKeyletFields enabled",
+      "pass": true
+    },
+    {
+      "case": "apply_update_retained_pair_loses_price_and_scale",
+      "detail": "stored pair not resubmitted is retained with neither price nor scale",
+      "pass": true
+    },
+    {
+      "case": "apply_update_price_scale_and_delete",
+      "detail": "resubmitted pair gets new price/scale, priceless entry deletes its pair, new pair added; absent scale strips old",
+      "pass": true
+    },
+    {
+      "case": "apply_update_uri_time_and_doc_id_backfill",
+      "detail": "URI set only if present, last update time always set, document ID backfilled only if absent and fix enabled",
+      "pass": true
+    },
+    {
+      "case": "apply_update_shrink_minus_one_and_adjust_fail",
+      "detail": "shrink 6->5 pairs: owner count adjust -1; adjust failure -> tefINTERNAL with no update effect",
+      "pass": true
+    },
+    {
+      "case": "flow_gate_off_and_preflight_empty_no_effects",
+      "detail": "temDISABLED and temARRAY_EMPTY propagate with no effects",
+      "pass": true
+    },
+    {
+      "case": "never_deletes_oracle_or_transfers",
+      "detail": "no effect deletes the oracle entry or transfers value",
+      "pass": true
+    }
+  ],
+  "digest": "d0e59e9a5d60cfed6d01c6114d5ddd5bfa6baa34e5964aa10bc24992376141ed",
+  "overall_pass": true,
+  "passed": 60,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 60
+}
