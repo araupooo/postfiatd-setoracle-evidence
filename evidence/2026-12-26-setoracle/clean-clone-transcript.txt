@@ -1,0 +1,10 @@
+$ git clone <pack37> /tmp/pack37-clean-clone
+$ cd /tmp/pack37-clean-clone && git rev-parse HEAD
+4b39e2fa58028bbccefe2bf62170d76a325329a3
+$ python3 evidence/2026-12-26-setoracle/harness/model.py > /tmp/pack37-clone-harness.json 2> /tmp/pack37-clone-harness.log
+exit:0
+HARNESS PASS: 60/60 cases passed
+digest: d0e59e9a5d60cfed6d01c6114d5ddd5bfa6baa34e5964aa10bc24992376141ed
+$ cmp /tmp/pack37-clone-harness.json evidence/2026-12-26-setoracle/logs/harness.json && echo JSON_BYTE_IDENTICAL
+JSON_BYTE_IDENTICAL
+CLEAN CLONE PASS
